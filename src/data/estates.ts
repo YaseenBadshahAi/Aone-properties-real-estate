@@ -34,12 +34,12 @@ export interface StatMetric {
 }
 
 export const HERO_IMAGE_NIGHT =
-  '/assets/aistudio/Modern_house_on_mountain_peak_3116689e_2K_fe41d467.jpg';
+  `${import.meta.env.BASE_URL}assets/aistudio/Modern_house_on_mountain_peak_3116689e_2K_fe41d467.jpg`;
 export const HERO_IMAGE_DAY =
-  '/assets/aistudio/Modern_house_on_mountain_peak_5028dbd6_2K_fd66d8dc.jpg';
-export const CTA_IMAGE = '/src/assets/images/cta_twilight_estate_1796897882602.jpg';
+  `${import.meta.env.BASE_URL}assets/aistudio/Modern_house_on_mountain_peak_5028dbd6_2K_fd66d8dc.jpg`;
+export const CTA_IMAGE = `${import.meta.env.BASE_URL}src/assets/images/cta_twilight_estate_1796897882602.jpg`;
 
-export const LOGO_MARK_PATH = '/assets/aistudio/logo_mark_transparent_db820066.png';
+export const LOGO_MARK_PATH = `${import.meta.env.BASE_URL}assets/aistudio/logo_mark_transparent_db820066.png`;
 
 export const COMPANY_INFO = {
   name: 'A Square Properties',
@@ -74,7 +74,7 @@ export const ESTATES: EstateItem[] = [
     bathrooms: 5,
     price: 'PKR 14.5 Cr',
     elevation: 'Valley Ridge · Panoramic View',
-    image: '/src/assets/images/estate_aether_penthouse_1796897882742.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/estate_aether_penthouse_1796897882742.jpg`,
     summary:
       'Completed luxury residences positioned above Mingora with floor-to-ceiling thermal glazing, sculpted travertine hearths, and private mountain-facing terraces.',
     architecturalHighlights: [
@@ -95,7 +95,7 @@ export const ESTATES: EstateItem[] = [
     bathrooms: 6,
     price: 'PKR 18.0 Cr',
     elevation: 'Hilltop Terrace · Private Grounds',
-    image: '/src/assets/images/estate_obsidian_villa_1796897884001.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/estate_obsidian_villa_1796897884001.jpg`,
     summary:
       'Ongoing architectural hillside villas in Saidu Sharif combining cantilevered stone terraces, heated lap decks, and uninterrupted Swat Valley vistas.',
     architecturalHighlights: [
@@ -116,7 +116,7 @@ export const ESTATES: EstateItem[] = [
     bathrooms: 4.5,
     price: 'PKR 12.8 Cr',
     elevation: 'Riverside Overlook · Duplex',
-    image: '/src/assets/images/estate_celestial_loft_1796897883773.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/estate_celestial_loft_1796897883773.jpg`,
     summary:
       'A completed double-height residential pavilion in Fizagat anchored by a monolithic dark marble stair and expansive river-and-ridge sightlines.',
     architecturalHighlights: [
