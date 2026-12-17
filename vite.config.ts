@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/Aone-properties-real-estate/',
     plugins: [
       react(),
       tailwindcss(),
