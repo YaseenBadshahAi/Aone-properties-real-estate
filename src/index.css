@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f6fa;
+  --text: #141422;
+  --muted: rgba(20, 20, 34, 0.62);
+  --glass: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(244, 242, 255, 0.28) 52%,
+    rgba(222, 218, 255, 0.36) 100%
+  );
+  --glass-line: rgba(255, 255, 255, 0.62);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(20, 20, 40, 0.06),
+    0 12px 34px rgba(18, 24, 48, 0.12);
+  --btn: #232046;
+  --btn-text: #ffffff;
+  --accent: #6e56cf;
+}
+
+.dark {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.56);
+  --glass: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(128, 118, 238, 0.18) 50%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  --glass-line: rgba(255, 255, 255, 0.28);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 16px 42px rgba(0, 0, 0, 0.5);
+  --btn: #d9d7ff;
+  --btn-text: #1a1a2e;
+  --accent: #a48cff;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.6s ease, color 0.5s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0.2;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Smooth architectural lights-on bloom when transitioning Day -> Night */
+@keyframes houseLightIgnite {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  38% {
+    opacity: 0.82;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* Gentle sunrise warm wash when transitioning Night -> Day */
+@keyframes sunriseWash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Organic blinking / twinkling night stars */
+@keyframes starBlink {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+  70% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+/* Occasional subtle meteor streak in night sky */
+@keyframes shootingStar {
+  0%,
+  82% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.4);
+  }
+  86% {
+    opacity: 0.85;
+    transform: translate3d(-60px, 28px, 0) rotate(-24deg) scaleX(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-180px, 84px, 0) rotate(-24deg) scaleX(0.6);
+  }
+}
+
+.hero-title-anim {
+  animation: heroRise 0.85s 0s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-tag-anim {
+  animation: heroFade 0.85s 0.15s ease-out both;
+}
+
+.house-lights-pulse {
+  animation: houseLightIgnite 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sunrise-pulse {
+  animation: sunriseWash 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.star-blink {
+  animation-name: starBlink;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.shooting-star {
+  animation: shootingStar 9s ease-in-out infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-title-anim,
+  .hero-tag-anim {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .marquee-track,
+  .star-blink,
+  .shooting-star {
+    animation: none !important;
+  }
+}

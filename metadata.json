@@ -1,0 +1,6 @@
+{
+  "name": "Aether Lane",
+  "description": "Aether Lane — Curated luxury residences and architectural estates above the skyline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
